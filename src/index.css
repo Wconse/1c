@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Unbounded", "Golos Text", system-ui, sans-serif;
+  --font-body: "Golos Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+
+  --color-paper: #f4f3ee;
+  --color-cream: #fbfaf5;
+  --color-ink: #1a1b20;
+  --color-ink-soft: #43454d;
+  --color-mut: #80828b;
+  --color-line: #e2e0d6;
+
+  --color-brand: #ffc924;
+  --color-brand-deep: #e8b200;
+  --color-brand-soft: #fff3c9;
+
+  --color-coal: #16171c;
+  --color-coal-2: #1e2026;
+  --color-coal-3: #2a2d36;
+
+  --color-ember: #d9432e;
+  --color-ember-soft: #fbe7e2;
+  --color-leaf: #2f9e63;
+  --color-leaf-soft: #e1f2e8;
+
+  --color-code: #15161b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-coal);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9b7ac transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #b9b7ac;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- фоновые паттерны ---------- */
+.bg-dots {
+  background-image: radial-gradient(rgba(26, 27, 32, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.bg-dots-dark {
+  background-image: radial-gradient(rgba(255, 201, 36, 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.diag-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-brand) 0 10px,
+    var(--color-coal) 10px 20px
+  );
+}
+
+/* ---------- токены подсветки кода 1С ---------- */
+.tk-p { color: #d8d5cc; }
+.tk-k { color: #ffc94d; font-weight: 500; }
+.tk-f { color: #e3b56c; }
+.tk-s { color: #a8d18d; }
+.tk-c { color: #6a7181; font-style: italic; }
+.tk-n { color: #8fb8ec; }
+.tk-d { color: #6fc7b4; }
+
+/* ---------- анимации ---------- */
+@keyframes pagein {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.page-in {
+  animation: pagein 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rvIn {
+  to { opacity: 1; transform: none; }
+}
+.rv {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes blinkCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+.floaty {
+  animation: floaty 5.5s ease-in-out infinite;
+}
+
+@keyframes shakeX {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.shake {
+  animation: shakeX 0.45s ease both;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop {
+  animation: popIn 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.slide-down {
+  animation: slideDown 0.3s ease both;
+}
+
+@keyframes stripesMove {
+  from { background-position: 0 0; }
+  to { background-position: 56px 0; }
+}
+.stripes-live {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 201, 36, 0.9) 0 14px,
+    rgba(22, 23, 28, 0.95) 14px 28px
+  );
+  background-size: 56px 56px;
+  animation: stripesMove 3s linear infinite;
+}
+
+.bar-fill {
+  transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .page-in, .floaty, .caret, .stripes-live, .pop, .shake, .slide-down {
+    animation: none !important;
+  }
+}
